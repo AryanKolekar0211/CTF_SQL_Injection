@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal Documents</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <img src="{{ url_for('static', filename='gcc_logo.jpeg') }}" class="logo">
+
+    <h1>Internal Documents</h1>
+
+    <p style="text-align:center;">
+        GCS Internal Document Repository
+    </p>
+
+    <hr>
+
+    <table>
+
+        <tr>
+            <th>Document</th>
+            <th>Version</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>Employee Handbook.pdf</td>
+            <td>v2.1</td>
+            <td>Available</td>
+        </tr>
+
+        <tr>
+            <td>Incident_Response_SOP.pdf</td>
+            <td>v3.4</td>
+            <td>Available</td>
+        </tr>
+
+        <tr>
+            <td>Cyber_Security_Policy.pdf</td>
+            <td>v5.0</td>
+            <td>Available</td>
+        </tr>
+
+        <tr>
+            <td>Leave_Policy.pdf</td>
+            <td>v1.9</td>
+            <td>Available</td>
+        </tr>
+
+        <tr>
+            <td>Network_Architecture.pdf</td>
+            <td>v4.2</td>
+            <td>Available</td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <form action="/dashboard" method="GET">
+        <input type="hidden" name="user" value="admin">
+        <button type="submit">Back to Dashboard</button>
+    </form>
+
+    <br>
+
+    <form action="/employees" method="GET">
+        <button type="submit">Employee Directory</button>
+    </form>
+
+    <br>
+
+    <form action="/" method="GET">
+        <button type="submit">Logout</button>
+    </form>
+
+</div>
+
+</body>
+</html>

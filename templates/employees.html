@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Directory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <img src="{{ url_for('static', filename='gcc_logo.jpeg') }}" class="logo">
+
+    <h1>Employee Directory</h1>
+
+    <hr>
+
+    <form action="/employees" method="GET">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search Employee Username..."
+            value="{{ search }}"
+        >
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <br>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Department</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Status</th>
+        </tr>
+
+        {% if employees %}
+
+            {% for employee in employees %}
+
+            <tr>
+                <td>{{ employee["id"] }}</td>
+                <td>{{ employee["username"] }}</td>
+                <td>{{ employee["role"] }}</td>
+                <td>{{ employee["department"] }}</td>
+                <td>{{ employee["email"] }}</td>
+                <td>{{ employee["phone"] }}</td>
+                <td>{{ employee["status"] }}</td>
+            </tr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <tr>
+                <td colspan="7" style="text-align:center;font-weight:bold;color:red;">
+                    No employee found.
+                </td>
+            </tr>
+
+        {% endif %}
+
+    </table>
+
+    <br>
+
+    <form action="/employees" method="GET">
+        <button type="submit">Show All Employees</button>
+    </form>
+
+    <br>
+
+    <form action="/" method="GET">
+        <button type="submit">Back to Login</button>
+    </form>
+
+</div>
+
+</body>
+</html>

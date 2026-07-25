@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCS Employee Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <img src="{{ url_for('static', filename='gcc_logo.jpeg') }}" class="logo">
+
+    <h1>GCS Employee Portal</h1>
+
+    <p style="text-align:center;">
+        Welcome, <strong>{{ username }}</strong>
+    </p>
+
+    <hr>
+
+    <div class="card">
+        <h3>Total Employees</h3>
+        <h2>{{ total_employees }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Active Employees</h3>
+        <h2>{{ active_employees }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Your Department</h3>
+        <h2>{{ department }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Your Role</h3>
+        <h2>{{ role }}</h2>
+    </div>
+
+    <hr>
+
+    <h3>Employee Information</h3>
+
+    <p><strong>Email:</strong> {{ email }}</p>
+    <p><strong>Phone:</strong> {{ phone }}</p>
+    <p><strong>Status:</strong> {{ status }}</p>
+
+    <hr>
+
+    <h3>Company Announcements</h3>
+
+    <ul style="text-align:left;">
+        <li>Security Awareness Training - Monday 10:00 AM</li>
+        <li>Password Rotation Policy Updated</li>
+        <li>Quarterly Performance Review Starts Next Week</li>
+        <li>New Employee ID Cards Available at HR</li>
+    </ul>
+
+    <hr>
+
+    <h3>Security Token</h3>
+
+    <p class="flag">{{ flag }}</p>
+
+    <br>
+
+    <form action="/employees" method="GET">
+        <button type="submit">Employee Directory</button>
+    </form>
+
+    <br>
+
+    <form action="/documents" method="GET">
+        <button type="submit">Open Documents</button>
+    </form>
+
+    <br>
+
+    <form action="/logout" method="GET">
+        <button type="submit">Logout</button>
+    </form>
+
+</div>
+
+</body>
+</html>
